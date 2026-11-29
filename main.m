@@ -1,54 +1,42 @@
 function main()
-% MAIN - Aeroforms X - Calculate Main Menu Launcher
-% Launch submenus for each aerospace module
+% AeroForms X: main menu.
+% Run this file, pick a topic, and each topic opens its own menu of formulas.
 
-clc;
-addpath(genpath(pwd));  % Include all folders and subfolders in path
+% Add this folder and all its subfolders to the path, so main works
+% even if MATLAB's current folder is somewhere else.
+projectRoot = fileparts(mfilename('fullpath'));
+addpath(genpath(projectRoot));
+
+% Menu name + the function that opens it. To add a module, add a row here.
+modules = {
+    'Aerodynamics',            @aerodynamics_menu
+    'Controls',                @controls_menu
+    'Flight Mechanics',        @flight_mechanics_menu
+    'Orbital Mechanics',       @orbital_mechanics_menu
+    'Propulsion',              @propulsion_menu
+    'Structures & Materials',  @structures_menu
+    'Thermodynamics',          @thermodynamics_menu
+    'Gas Dynamics',            @gas_dynamics_menu
+    'Utilities',               @utilities_menu
+};
+nModules = size(modules, 1);
+exitChoice = nModules + 1;
 
 while true
     clc;
     fprintf('======================================\n');
-    fprintf('       AEROFORMS X - CALCULATOR\n');
-    fprintf('======================================\n');
-    fprintf('Choose a module:\n\n');
-    fprintf(' 1. Aerodynamics\n');
-    fprintf(' 2. Controls\n');
-    fprintf(' 3. Flight Mechanics\n');
-    fprintf(' 4. Orbital Mechanics\n');
-    fprintf(' 5. Propulsion\n');
-    fprintf(' 6. Structures\n');
-    fprintf(' 7. Thermodynamics\n');
-    fprintf(' 8. Thermo Gas Dynamics\n');
-    fprintf(' 9. Utilities\n');
-    fprintf('10. Exit\n');
-
-    choice = input('\nEnter your choice (1-10): ');
-
-    switch choice
-        case 1
-            aerodynamics_menu();
-        case 2
-            controls_menu();
-        case 3
-            flight_mechanics_menu();
-        case 4
-            orbital_mechanics_menu();
-        case 5
-            propulsion_menu();
-        case 6
-            structures_menu();
-        case 7
-            thermodynamics_menu();
-        case 8
-            thermo_gas_dynamics_menu();
-        case 9
-            utilities_menu();
-        case 10
-            disp('Exiting Aeroforms X. Have a great day!');
-            break;
-        otherwise
-            disp('Invalid input. Please enter a number from 1 to 10.');
-            pause(1.5);
+    fprintf('            AEROFORMS X\n');
+    fprintf('======================================\n\n');
+    for k = 1:nModules
+        fprintf('%2d. %s\n', k, modules{k, 1});
     end
+    fprintf('%2d. Exit\n', exitChoice);
+
+    choice = ask_choice(exitChoice);
+    if choice == exitChoice
+        disp('See you next time.');
+        return;
+    end
+    modules{choice, 2}();   % open the chosen module's menu
 end
 end

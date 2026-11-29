@@ -1,116 +1,91 @@
-# 🚀 AeroForms X | Aerospace Engineering Calculator
+# AeroForms X
 
-**AeroForms X** is a modular aerospace engineering calculator built in MATLAB. It allows users to solve essential equations in aerodynamics, propulsion, flight mechanics, thermodynamics, and gas dynamics through a structured, function-based system.
+A menu-driven aerospace calculator in MATLAB. Pick a topic, type in your numbers, get the answer.
 
-Whether you're analyzing airflow, calculating thrust, or determining orbital parameters, AeroForms X provides a reliable and organized way to handle complex aerospace calculations.
+It covers the formulas that keep showing up in aerospace classes: lift and drag, the rocket equation, orbits and Hohmann transfers, isentropic flow, the standard atmosphere and a few more. It started as a way to have them all in one place.
 
----
+## Running it
 
-## 📌 Table of Contents
+Open MATLAB, go to this folder and type:
 
-- [Overview](#overview)
-- [Features](#features)
-- [Modules](#modules)
-- [File Structure](#file-structure)
-- [How to Use](#how-to-use)
-- [📚 Educational Purpose](#educational-purpose)
-- [🛠️ Tech Stack](#tech-stack)
-- [License](#license)
+```matlab
+main
+```
 
----
+Pick a topic, then a formula, and answer the prompts. Some prompts show a default in brackets, like `[1.225]` for sea-level air density. Press Enter to use it. Everything is in SI units.
 
-## Overview
+## Example: from low Earth orbit to geostationary
 
-AeroForms X was created to simplify and centralize frequently used aerospace engineering equations. It is designed to be modular, allowing future expansion while staying organized by discipline. Each module contains standard formulas, constants, and helper functions.
+```
+Pick an option (1-7): 5
+G (m^3/(kg s^2)) [6.6743e-11]:
+Mass of the body (kg) [5.972e+24]:
+Start orbit radius (m): 6678e3
+Target orbit radius (m): 42164e3
 
----
+Burn 1 (onto transfer orbit)  2425.7 m/s
+Burn 2 (circularize)          1466.8 m/s
+Total                         3892.6 m/s
+Transfer time                 5.28 hours
+```
 
-## Features
+That's a 300 km orbit (6378 + 300 km from Earth's center) up to geostationary, and it matches the usual textbook answer of about 3.9 km/s.
 
-- Organized by core aerospace subjects
-- Clear input/output formatting
-- Modular folder and function structure
-- Includes unit conversions and standard constants
-- Easy to read, edit, and extend
+## What's in it
 
----
+| Menu | What you can calculate |
+|---|---|
+| Aerodynamics | lift, drag, dynamic pressure, L/D, Mach number, Reynolds number |
+| Controls | net moment (sum M = I alpha), one PID controller step, static stability check |
+| Flight Mechanics | climb rate, acceleration, load factor, turn radius |
+| Orbital Mechanics | escape velocity, gravity, circular orbit speed, vis-viva, Hohmann transfer, orbital period |
+| Propulsion | thrust, burn time, exhaust velocity, mass flow, Isp, rocket equation |
+| Structures & Materials | stress, strain, Hooke's law, cantilever beam deflection |
+| Thermodynamics | ideal gas law, R = Cp - Cv, Carnot efficiency |
+| Gas Dynamics | P0/P and T0/T, going between static and stagnation conditions |
+| Utilities | constants, standard atmosphere (0 to 20 km), unit converter |
 
-## Modules
+## How it's organized
 
-### ✈️ Aerodynamics
-- Lift and drag
-- Dynamic pressure
-- Reynolds number
+```
+main.m                 start here
+aerodynamics/          one folder per topic: the formulas plus that topic's menu
+controls/
+flight_mechanics/
+gas_dynamics/
+orbital_mechanics/
+propulsion/
+structures/
+thermodynamics/
+utilities/             constants, atmosphere, unit converter, input helpers
+tests/run_tests.m      checks the formulas against known answers
+```
 
-### 🔥 Propulsion
-- Thrust
-- Specific impulse (Isp)
-- Exhaust velocity
-- Mass flow rate
+Every formula is its own function, so you can also call them directly, for example `rocket_equation(3000, 2, 1)`.
 
-### 🛰️ Flight Mechanics
-- Delta-v
-- Orbital period
+## Tests
 
-### 🌡️ Thermo & Gas Dynamics
-- Mach number
-- Pressure & temperature relations
+```matlab
+run('tests/run_tests.m')
+```
 
-### 🧱 Structures *(basic)*
-- Material properties
-- Simple stress calculations
+It checks the formulas against known values, like the standard atmosphere at 11 km, the LEO to GEO transfer and the Mach 1 flow ratios, and prints `All 18 checks passed.` when everything's right.
 
-### 🎛️ Controls *(placeholder)*
+## Good to know
 
-### 🧮 Utilities
-- Unit conversions
-- Physical constants
+- Orbit radii are measured from the center of the body, not the surface.
+- The Hohmann transfer assumes two circular orbits in the same plane.
+- Turn radius is for a level, coordinated turn.
+- The beam formula is only for a cantilever with a load at the tip.
+- The standard atmosphere stops at 20 km, because above that the temperature profile changes and this model would be wrong.
+- Type plain numbers like `9.81` or `6.67e-11`. Expressions like `2*pi` aren't accepted.
 
----
+## Ideas for later
 
-## File Structure
+- Speed of sound from temperature, so the Mach calculator doesn't need it typed in
+- More layers of the standard atmosphere
+- Plots, like thrust versus altitude for a given nozzle
 
-AeroFormsX/
-├── aerodynamics/
-├── controls/
-├── flight_mechanics/
-├── propulsion/
-├── structures/
-├── thermo_gas_dynamics/
-├── thermodynamics/
-├── utilities/
-└── main.m
+## License
 
----
-
-## How to Use
-
-Open MATLAB.
-
-Navigate to the project folder and open main.m.
-
-Run the script.
-
-Follow the prompts to choose a module and enter your known variables.
-
----
-
-📚 Educational Purpose
-This calculator reinforces engineering problem-solving by making fundamental aerospace formulas interactive and accessible. Ideal for students learning aircraft and spacecraft systems.
-
----
-
-🛠️ Tech Stack
-MATLAB (Scripting & Function-based architecture)
-
-Modular solver functions
-
-Console/form-style input-output
-
----
-
-## 🌟 Final Note
-
-AeroForms X is a growing project built with curiosity, precision, and a love for aerospace engineering. It’s meant to serve as both a learning tool and a foundation for future development.
-
-If you have suggestions, ideas, or want to collaborate—feel free to fork, contribute, or reach out. Let’s keep building tools that make space and flight more accessible, one calculation at a time.
+MIT, see [LICENSE](LICENSE).
